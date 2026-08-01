@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5">
+  <title>ViTANEURO · Плеер · Поле ритма</title>
+  <link rel="stylesheet" href="css/style.css?v=20260801-ctrl">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="topbar">
+    <button class="pill-btn" id="homeBtn" type="button" title="На главную">
+      <span class="pill-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg></span>
+      <span>Главная</span>
+    </button>
+    <button class="pill-btn" id="themeToggle">
+      <span class="pill-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></span>
+      <span>Тёмная</span>
+    </button>
+  </div>
+
+  <div class="wrap">
+
+    <!-- ЭКРАН 0: ОЖИДАНИЕ -->
+    <section class="screen screen-0 active" id="screen-0">
+      <div class="transition-card reveal">
+        <div class="transition-ico">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg>
+        </div>
+        <h2 class="transition-title">Готовы начать?</h2>
+        <p class="transition-text">Нажмите кнопку ниже, чтобы запустить интро и калибровку. Наденьте наушники — это займёт около минуты.</p>
+        <button class="btn-primary big" id="startCalibration">Начать калибровку</button>
+      </div>
+    </section>
+
+    <!-- ЭКРАН 1: ИНТРО -->
+    <section class="screen screen-1" id="screen-1">
+      <div class="video-frame reveal" id="videoFrame">
+        <div class="video-content">
+          <video id="introVideo" playsinline preload="metadata">
+            <source src="assets/video/intro.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="zoom-marker" id="zoomMarker"></div>
+        <div class="review-vignette"></div>
+        <div class="review-caption" id="reviewCaption">Наденьте наушники</div>
+      </div>
+      <p class="review-status" id="reviewStatus">Воспроизведение интро…</p>
+      <div style="text-align:center;margin-top:16px;">
+        <button type="button" class="btn-ghost" id="skipIntro" hidden>Пропустить интро</button>
+      </div>
+    </section>
+
+    <!-- ЭКРАН 2: ТЕСТ -->
+    <section class="screen screen-2" id="screen-2">
+      <div class="panel-head reveal">
+        <h2 class="panel-title">Калибровка слуха</h2>
+        <p class="panel-sub" id="testSub">Следуйте инструкциям</p>
+      </div>
+      <div class="progress-track reveal"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="dots reveal" id="dots"></div>
+      <div class="q-card reveal" style="margin-top: 26px;">
+        <div class="q-num" id="qNum">Шаг 1 из 3</div>
+        <h3 class="q-text" id="qText">Вы услышите, как звук перемещается между наушниками</h3>
+        <div class="options" id="options"></div>
+        <div class="q-foot">
+          <button class="btn-primary" id="testAction" disabled>Почувствовал перемещение</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЭКРАН 3: ВЫБОР ПРОГРАММЫ -->
+    <section class="screen screen-3" id="screen-3">
+      <div class="panel-head reveal">
+        <h2 class="panel-title">Выберите программу</h2>
+        <p class="panel-sub">Калибровка завершена. Выберите режим воздействия.</p>
+      </div>
+      <div class="card reveal" style="margin-top: 20px;">
+        <div class="card-kicker">ПРОГРАММЫ ВОЗДЕЙСТВИЯ</div>
+                <div class="program-grid">
+          <div class="program-card" data-program="calm">
+            <div class="program-card-title">Calm</div>
+            <div class="program-card-desc">Снижение напряжения, расслабление</div>
+          </div>
+          <div class="program-card" data-program="focus">
+            <div class="program-card-title">Focus</div>
+            <div class="program-card-desc">Концентрация, устойчивость</div>
+          </div>
+          <div class="program-card" data-program="wake">
+            <div class="program-card-title">Wake</div>
+            <div class="program-card-desc">Активация, тонус</div>
+          </div>
+          <div class="program-card" data-program="flow">
+            <div class="program-card-title">Flow</div>
+            <div class="program-card-desc">Свободное развитие</div>
+          </div>
+        </div>
+      </div>
+      <div class="q-foot reveal" style="margin-top: 26px;">
+        <button class="btn-primary big" id="goToPlayer" disabled>Перейти к плееру</button>
+      </div>
+    </section>
+
+    <!-- ЭКРАН 4: ПЛЕЕР -->
+    <section class="screen screen-4" id="screen-4">
+      <div class="viz-tabs reveal">
+        <button class="viz-tab active" data-tab="visual">Визуал</button>
+        <button class="viz-tab" data-tab="telemetry">Телеметрия</button>
+        <button class="viz-tab" data-tab="session">Сессия</button>
+      </div>
+
+      <div class="tab-content active" id="tab-visual">
+        <div class="player-layout reveal">
+          <div class="player-main">
+            <div class="viz-stage" id="vizStage">
+              <canvas id="viz-canvas" width="800" height="600"></canvas>
+
+              <!-- Логотип: через 4с после старта трека, 2с на экране -->
+              <div class="viz-logo" id="vizLogo" aria-hidden="true">
+                <img src="assets/images/logo.svg" alt="ViTANEURO" draggable="false">
+              </div>
+
+              <!-- Прозрачные контролы как у видео (без белой полоски) -->
+              <div class="media-overlay" id="mediaOverlay">
+                <div class="media-gradient"></div>
+                <div class="media-bar">
+                  <button type="button" class="media-btn" id="btnPlay" title="Воспроизведение" aria-label="Play">
+                    <svg id="iconPlay" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+                  </button>
+                  <span class="media-time" id="timeCur">0:00</span>
+                  <div class="media-seek" id="seekWrap">
+                    <div class="media-seek-track">
+                      <div class="media-seek-fill" id="seekFill"></div>
+                    </div>
+                    <input type="range" id="seekRange" min="0" max="1000" value="0" step="1" aria-label="Перемотка">
+                  </div>
+                  <span class="media-time" id="timeDur">0:00</span>
+                  <div class="media-vol">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+                    <input type="range" id="volRange" min="0" max="1" step="0.01" value="0.9" aria-label="Громкость">
+                  </div>
+                  <button type="button" class="media-btn" id="btnFs" title="На весь экран" aria-label="Fullscreen">
+                    <svg id="iconFs" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+                  </button>
+                </div>
+                <div class="media-track-title" id="overlayTrackTitle">Трек не выбран</div>
+              </div>
+
+              <audio id="audioPlayer" preload="metadata"></audio>
+            </div>
+
+            <div class="card player-meta-card" style="margin-top: 16px;">
+              <div class="card-kicker">УПРАВЛЕНИЕ</div>
+              <div class="player-meta-row">
+                <div class="player-meta-field">
+                  <label>Программа</label>
+                  <select id="programSelect">
+                    <option value="calm">Calm — Расслабление</option>
+                    <option value="focus">Focus — Концентрация</option>
+                    <option value="wake">Wake — Активация</option>
+                    <option value="flow" selected>Flow — Свободное развитие</option>
+                  </select>
+                </div>
+                <div class="player-meta-field grow">
+                  <label>Свой файл</label>
+                  <div class="player-meta-upload">
+                    <input type="file" id="audioFile" accept=".wav,.flac,.mp3,audio/*" style="display: none;">
+                    <button class="btn-ghost" id="uploadBtn" type="button">Загрузить трек</button>
+                    <span id="fileName">Трек не выбран</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="playlist-panel" id="playlistPanel">
+            <div class="playlist-head">
+              <div class="card-kicker" style="margin:0;">ПЛЕЙЛИСТ ПРОГРАММЫ</div>
+              <p class="playlist-hint">Выберите трек или загрузите свой файл</p>
+            </div>
+            <div class="playlist-list" id="playlistList"></div>
+          </aside>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-telemetry">
+        <div class="card reveal">
+          <div class="card-kicker">ВЕКТОР СОСТОЯНИЯ S(t)</div>
+          <div class="metrics">
+            <div class="metric"><div class="metric-label">Energy · E</div><div class="metric-value accent" id="metricE">0.00</div></div>
+            <div class="metric"><div class="metric-label">Rhythm · R</div><div class="metric-value accent" id="metricR">0.00</div></div>
+            <div class="metric"><div class="metric-label">Harmony · H</div><div class="metric-value accent" id="metricH">0.00</div></div>
+            <div class="metric"><div class="metric-label">Chaos · C</div><div class="metric-value accent" id="metricC">0.00</div></div>
+            <div class="metric"><div class="metric-label">Density · D</div><div class="metric-value accent" id="metricD">0.00</div></div>
+            <div class="metric"><div class="metric-label">Phase · Φ</div><div class="metric-value accent" id="metricPhi">0.00</div></div>
+          </div>
+          <div style="margin-top: 20px; padding: 14px; background: var(--muted); border-radius: 10px;">
+            <div style="display: flex; justify-content: space-between; font-size: .9rem;"><span style="color: var(--muted-foreground);">Программа:</span><span style="font-weight: 600;" id="telemetryProgram">flow</span></div>
+            <div style="display: flex; justify-content: space-between; font-size: .9rem; margin-top: 8px;"><span style="color: var(--muted-foreground);">BPM:</span><span style="font-weight: 600;" id="telemetryBPM">—</span></div>
+            <div style="display: flex; justify-content: space-between; font-size: .9rem; margin-top: 8px;"><span style="color: var(--muted-foreground);">FPS:</span><span style="font-weight: 600;" id="telemetryFPS">—</span></div>
+            <div style="display: flex; justify-content: space-between; font-size: .9rem; margin-top: 8px;"><span style="color: var(--muted-foreground);">Частиц:</span><span style="font-weight: 600;" id="telemetryParticles">0</span></div>
+          </div>
+          <div style="margin-top: 16px; text-align: center;">
+            <button class="btn-ghost" id="downloadLog">Скачать лог сессии (JSON · 2 Гц)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-session">
+        <div class="card reveal">
+          <div class="card-kicker">СОБЫТИЯ СЕССИИ</div>
+          <div id="sessionLog" style="min-height: 200px; max-height: 400px; overflow-y: auto; font-size: .9rem; color: var(--muted-foreground);">
+            <div class="hist-empty">Пока тихо — поле спит без трека</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="js/audio-engine.js?v=20260801-fsfix"></script>
+  <script src="js/shapes.js"></script>
+  <script src="js/visualizer.js?v=20260801-fsfix"></script>
+  <script src="js/telemetry.js"></script>
+  <script src="js/test.js?v=20260801-fsfix"></script>
+  <script src="js/main.js?v=20260801-ctrl"></script>
+  <script>
+    // Подсказка, если открыли двойным кликом (file://)
+    if (location.protocol === 'file:') {
+      console.info('%cViTANEURO: открыто как file:// — плейлист играет нативно. Для полного Web Audio анализа запустите через Live Server (http://).', 'color:#0a7');
+    }
+  </script>
+
+  <script>
+    // Кнопка загрузки трека (инлайн-обработчик вынесен сюда, чтобы не было проблем с CSP)
+    document.addEventListener('DOMContentLoaded', function () {
+      var up = document.getElementById('uploadBtn');
+      var fi = document.getElementById('audioFile');
+      if (up && fi) up.addEventListener('click', function () { fi.click(); });
+    });
+  </script>
+
+</body>
+</html>

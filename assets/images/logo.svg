@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" width="400" height="120">
+  <defs>
+    <!-- Градиент для пирамиды -->
+    <linearGradient id="pyramidGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1d6b6b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0c2128;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Свечение для рёбер -->
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Каркасная перевернутая пирамида (вершиной вниз) -->
+  <g filter="url(#glow)" stroke="#40c8be" stroke-width="1.5" fill="none" opacity="0.9">
+    <!-- Основание пирамиды (треугольник сверху) -->
+    <polygon points="60,30 100,30 80,50" />
+    <!-- Рёбра к вершине (внизу) -->
+    <line x1="60" y1="30" x2="80" y2="70" />
+    <line x1="100" y1="30" x2="80" y2="70" />
+    <line x1="80" y1="50" x2="80" y2="70" />
+    <!-- Внутренние рёбра для объёма -->
+    <line x1="70" y1="40" x2="80" y2="70" />
+    <line x1="90" y1="40" x2="80" y2="70" />
+  </g>
+  
+  <!-- Название ViTANEURO -->
+  <text x="120" y="65" font-family="Sora, -apple-system, system-ui, sans-serif" font-size="28" font-weight="700" fill="#F7F5F2" letter-spacing="0.05em">
+    ViTANEURO
+  </text>
+  
+  <!-- Подзаголовок -->
+  <text x="120" y="85" font-family="-apple-system, system-ui, sans-serif" font-size="11" font-weight="500" fill="#A8B5C4" letter-spacing="0.15em">
+    ЗВУКОВАЯ ТЕРАПИЯ
+  </text>
+  
+  <!-- Декоративная линия -->
+  <line x1="120" y1="92" x2="280" y2="92" stroke="#C05A7A" stroke-width="1" opacity="0.6" />
+</svg>
